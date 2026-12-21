@@ -1,0 +1,30 @@
+services:
+  airflow-apiserver:
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+  airflow-scheduler:
+    user: root
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        if ! command -v docker >/dev/null 2>&1; then
+          apt-get update && apt-get install -y --no-install-recommends docker.io && rm -rf /var/lib/apt/lists/*
+        fi
+        exec /entrypoint scheduler
+  airflow-worker:
+    user: root
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -e
+        if ! command -v docker >/dev/null 2>&1; then
+          apt-get update && apt-get install -y --no-install-recommends docker.io && rm -rf /var/lib/apt/lists/*
+        fi
+        exec /entrypoint celery worker

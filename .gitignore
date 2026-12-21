@@ -1,0 +1,17 @@
+# Data & outputs
+*.csv
+*.parquet
+*_parquet/
+data/
+
+# Airflow logs & runtime
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local env
+.env
+*.env
+*.key
+*.pem
